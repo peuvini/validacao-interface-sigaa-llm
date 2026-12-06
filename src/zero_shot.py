@@ -8,10 +8,10 @@ import base64
 from langchain_core.messages import HumanMessage
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-
+from langchain_core.language_models.chat_models import BaseChatModel
 
 class ZeroShot:
-    def __init__(self, model: ChatOpenAI):
+    def __init__(self, model: BaseChatModel):
         self.model = model
 
         self.prompt = ChatPromptTemplate([
@@ -34,7 +34,7 @@ class ZeroShot:
 
                         {criterion}
 
-                        Identify potential accessbility problems 
+                        Identify potential accessibility problems 
                         and explain the visible evidence.
                     """,)
             ]
@@ -75,5 +75,10 @@ class ZeroShot:
         )
 
         response = self.model.invoke(messages)
+
+        print("Content:", repr(response.content))
+        print("Additional kwargs:", response.additional_kwargs)
+        print("Response metadata:", response.response_metadata)
+        print("Usage metadata:", response.usage_metadata)
 
         return response.content
